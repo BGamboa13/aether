@@ -6,9 +6,9 @@ task_id: 3
 type: task
 ---
 
-# FastAPI app factory + health router wired into main.py
+# Auth service + User CRUD service
 
-**Description**: Create src/app/routers/health.py with GET /health returning {status: "ok", version: "1.0.0"}. Create src/app/main.py: define create_app() that instantiates FastAPI(title="Aether API"), calls app.include_router(health_router, prefix="/health", tags=["health"]), adds startup event to create tables (for dev). Expose app = create_app() at module level so uvicorn can find it. Wire: main.py imports and includes health_router.
+**Description**: CREATE `src/app/services/auth_service.py` — class `AuthService` with injected `Session`. Methods: `register(data: UserCreate) -> User` (check email unique, hash password, persist User), `login(email, password) -> Token` (verify password, create access+refresh tokens, persist RefreshToken row), `refresh(refresh_token: ***REDACTED*** -> Token` (validate token not revoked/expired, decode sub, revoke old token, issue new pair). CREATE `src/app/services/user_service.py` — class `UserService` with injected `Session`. Methods: `get_all(skip, limit) -> list[User]`, `get_by_id(id: UUID) -> User`, `update(id: UUID, data: UserUpdate) -> User`, `delete(id: UUID) -> None`. Raise `HTTPException(404)` for not-found. UPDATE `src/app/services/__init__.py` to export both. Services are consumed by routers in Task 5.
 
 ## Result
 
