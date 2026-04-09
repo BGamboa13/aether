@@ -24,3 +24,18 @@ coverage/
 .aws/
 secrets/
 credentials/
+
+# Jarvis / Claude Code metadata
+.claude/
+.skills/
+.vault/
+AGENTS.md
+CLAUDE.md
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Worktrees
+.claude/worktrees/
