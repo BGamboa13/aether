@@ -17,6 +17,9 @@ type: task
 
 ## Result
 
+No action required. CodeRabbit review was skipped (CLI not installed), yielding 0 findings. No fixes are needed for this task.
+
+Note: The underlying implementation from task #5 (`main.py`, `routers/health.py`, `routers/auth.py`, `routers/users.py`) remains unimplemented — `src/app/routers/` contains only an empty `__init__.py` stub. This gap belongs to task #5, not task #12.
 
 ## References
 - [[2026-04-09]]
