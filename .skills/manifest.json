@@ -1,0 +1,194 @@
+{
+  "slug": "aether",
+  "stack": {
+    "primary_stack": "generic",
+    "frameworks": [],
+    "languages": [],
+    "testing_fws": [],
+    "detected_patterns": []
+  },
+  "skills": [
+    {
+      "id": "generic:ci-cd:1",
+      "name": "ci-cd",
+      "category": "ci-cd",
+      "description": "CI/CD pipeline configuration and best practices",
+      "scope": [
+        "developer",
+        "doc-updater"
+      ],
+      "trigger_keywords": [
+        "build",
+        "cd",
+        "ci",
+        "deploy",
+        "github-actions",
+        "pipeline",
+        "workflow"
+      ],
+      "body": "# CI/CD Practices\n\n## Pipeline Stages\n1. Lint and format check\n2. Type checking\n3. Unit tests\n4. Integration tests\n5. Build\n6. Deploy (staging \u2192 production)\n\n## Best Practices\n- Fast feedback: lint and type checks first\n- Parallel test execution where possible\n- Cache dependencies between runs",
+      "version": 1,
+      "auto_invoke": false
+    },
+    {
+      "id": "generic:error-handling:1",
+      "name": "error-handling",
+      "category": "conventions",
+      "description": "Error handling patterns and best practices",
+      "scope": [
+        "architect",
+        "code-reviewer",
+        "developer"
+      ],
+      "trigger_keywords": [
+        "catch",
+        "error",
+        "exception",
+        "fallback",
+        "handling",
+        "retry",
+        "try"
+      ],
+      "body": "# Error Handling\n\n## Principles\n- Handle errors explicitly at every level\n- Provide user-friendly messages in UI-facing code\n- Log detailed context server-side\n- Never silently swallow errors\n\n## Patterns\n- Use typed/custom exceptions for domain errors\n- Fail fast with clear messages at boundaries\n- Graceful degradation for non-critical features",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "generic:git-workflow:1",
+      "name": "git-workflow",
+      "category": "conventions",
+      "description": "Git workflow and conventional commits",
+      "scope": [
+        "developer",
+        "doc-updater",
+        "planner"
+      ],
+      "trigger_keywords": [
+        "branch",
+        "commit",
+        "git",
+        "merge",
+        "pr",
+        "pull-request",
+        "rebase"
+      ],
+      "body": "# Git Workflow\n\n## Commit Messages\n- Format: `<type>: <description>`\n- Types: feat, fix, refactor, docs, test, chore, perf, ci\n- Keep subject under 72 characters\n\n## Branch Strategy\n- Feature branches from main: `feat/<name>`\n- Bug fixes: `fix/<name>`\n- Always rebase before merge\n\n## Pull Requests\n- Include summary of changes\n- Reference related issues\n- Add test plan",
+      "version": 1,
+      "auto_invoke": false
+    },
+    {
+      "id": "generic:security:1",
+      "name": "security",
+      "category": "security",
+      "description": "Security best practices and OWASP compliance",
+      "scope": [
+        "architect",
+        "code-reviewer",
+        "developer",
+        "security-reviewer"
+      ],
+      "trigger_keywords": [
+        "auth",
+        "authentication",
+        "authorization",
+        "cors",
+        "csrf",
+        "injection",
+        "owasp",
+        "password",
+        "secret",
+        "security",
+        "token",
+        "xss"
+      ],
+      "body": "# Security Practices\n\n## Input Validation\n- Validate all user input at system boundaries\n- Use schema validation (Pydantic, Zod, etc.)\n- Never trust external data\n\n## Authentication\n- Use secure token storage\n- Implement proper session management\n- Rate limit auth endpoints\n\n## Secrets\n- Never hardcode secrets in source\n- Use environment variables or secret manager\n- Rotate compromised secrets immediately",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "generic:tdd:1",
+      "name": "tdd",
+      "category": "testing",
+      "description": "Test-driven development methodology",
+      "scope": [
+        "code-reviewer",
+        "developer",
+        "qa",
+        "tdd-guide"
+      ],
+      "trigger_keywords": [
+        "coverage",
+        "red-green",
+        "tdd",
+        "test-driven",
+        "test-first"
+      ],
+      "body": "# Test-Driven Development\n\n## Workflow\n1. **RED**: Write a failing test\n2. **GREEN**: Write minimal code to pass\n3. **REFACTOR**: Clean up while tests pass\n\n## Coverage Target\n- Minimum 80% line coverage\n- Focus on behavior, not implementation details\n- Test edge cases and error paths",
+      "version": 1,
+      "auto_invoke": true
+    }
+  ],
+  "rules": [
+    {
+      "skill_name": "error-handling",
+      "trigger_keywords": [
+        "catch",
+        "error",
+        "exception",
+        "fallback",
+        "handling",
+        "retry",
+        "try"
+      ],
+      "trigger_roles": [
+        "architect",
+        "code-reviewer",
+        "developer"
+      ],
+      "priority": 4
+    },
+    {
+      "skill_name": "security",
+      "trigger_keywords": [
+        "auth",
+        "authentication",
+        "authorization",
+        "cors",
+        "csrf",
+        "injection",
+        "owasp",
+        "password",
+        "secret",
+        "security",
+        "token",
+        "xss"
+      ],
+      "trigger_roles": [
+        "architect",
+        "code-reviewer",
+        "developer",
+        "security-reviewer"
+      ],
+      "priority": 2
+    },
+    {
+      "skill_name": "tdd",
+      "trigger_keywords": [
+        "coverage",
+        "red-green",
+        "tdd",
+        "test-driven",
+        "test-first"
+      ],
+      "trigger_roles": [
+        "code-reviewer",
+        "developer",
+        "qa",
+        "tdd-guide"
+      ],
+      "priority": 1
+    }
+  ],
+  "generated_at": 1775743048.3804545,
+  "updated_at": 1775743048.3804545
+}
