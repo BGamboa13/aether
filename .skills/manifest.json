@@ -1,15 +1,24 @@
 {
   "slug": "aether",
   "stack": {
-    "primary_stack": "generic",
-    "frameworks": [],
-    "languages": [],
-    "testing_fws": [],
-    "detected_patterns": []
+    "primary_stack": "python-fastapi",
+    "frameworks": [
+      "fastapi"
+    ],
+    "languages": [
+      "python"
+    ],
+    "testing_fws": [
+      "pytest",
+      "pytest-asyncio"
+    ],
+    "detected_patterns": [
+      "claude-md"
+    ]
   },
   "skills": [
     {
-      "id": "generic:ci-cd:1",
+      "id": "python-fastapi:ci-cd:1",
       "name": "ci-cd",
       "category": "ci-cd",
       "description": "CI/CD pipeline configuration and best practices",
@@ -31,7 +40,7 @@
       "auto_invoke": false
     },
     {
-      "id": "generic:error-handling:1",
+      "id": "python-fastapi:error-handling:1",
       "name": "error-handling",
       "category": "conventions",
       "description": "Error handling patterns and best practices",
@@ -54,7 +63,7 @@
       "auto_invoke": true
     },
     {
-      "id": "generic:git-workflow:1",
+      "id": "python-fastapi:git-workflow:1",
       "name": "git-workflow",
       "category": "conventions",
       "description": "Git workflow and conventional commits",
@@ -77,7 +86,7 @@
       "auto_invoke": false
     },
     {
-      "id": "generic:security:1",
+      "id": "python-fastapi:security:1",
       "name": "security",
       "category": "security",
       "description": "Security best practices and OWASP compliance",
@@ -106,7 +115,7 @@
       "auto_invoke": true
     },
     {
-      "id": "generic:tdd:1",
+      "id": "python-fastapi:tdd:1",
       "name": "tdd",
       "category": "testing",
       "description": "Test-driven development methodology",
@@ -124,6 +133,121 @@
         "test-first"
       ],
       "body": "# Test-Driven Development\n\n## Workflow\n1. **RED**: Write a failing test\n2. **GREEN**: Write minimal code to pass\n3. **REFACTOR**: Clean up while tests pass\n\n## Coverage Target\n- Minimum 80% line coverage\n- Focus on behavior, not implementation details\n- Test edge cases and error paths",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "python-fastapi:api-patterns:1",
+      "name": "api-patterns",
+      "category": "api-patterns",
+      "description": "FastAPI endpoint design and schema patterns",
+      "scope": [
+        "architect",
+        "code-reviewer",
+        "developer",
+        "tdd-guide"
+      ],
+      "trigger_keywords": [
+        "api",
+        "endpoint",
+        "handler",
+        "pydantic",
+        "request",
+        "response",
+        "route",
+        "schema"
+      ],
+      "body": "# API Patterns \u2014 FastAPI\n\n## Endpoint Structure\n- Routes in src/routes/{domain}.py\n- Schemas in src/schemas/{domain}.py\n- Services in src/services/{domain}.py\n\n## Response Format\n- Always use Pydantic response models\n- Use HTTPException for errors with detail messages\n- 201 for created, 204 for deleted, 200 for reads/updates\n\n## Request Validation\n- Use Pydantic BaseModel for request bodies\n- Path params for resource IDs\n- Query params for filtering/pagination",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "python-fastapi:architecture:1",
+      "name": "architecture",
+      "category": "architecture",
+      "description": "FastAPI project structure and patterns for aether",
+      "scope": [
+        "architect",
+        "code-reviewer",
+        "developer"
+      ],
+      "trigger_keywords": [
+        "architecture",
+        "fastapi",
+        "layer",
+        "module",
+        "organize",
+        "structure"
+      ],
+      "body": "# Architecture \u2014 aether (FastAPI)\n\n## Project Structure\n\ud83d\udcc4 AGENTS.md\n\ud83d\udcc4 CLAUDE.md\n\ud83d\udcc4 README.md\n\ud83d\udcc1 alembic\n\ud83d\udcc4 pyproject.toml\n\ud83d\udcc1 src\n\ud83d\udcc1 tests\n\n## Layer Model\n- **Routes** (src/routes/): HTTP endpoint definitions\n- **Schemas** (src/schemas/): Pydantic request/response models\n- **Services** (src/services/): Business logic\n- **Models** (src/models/): ORM/data models\n\n## Conventions\n- Snake case for all Python identifiers\n- Type hints on all public functions\n- Pydantic schemas for all API boundaries",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "python-fastapi:database:1",
+      "name": "database",
+      "category": "database",
+      "description": "SQLAlchemy and database patterns",
+      "scope": [
+        "architect",
+        "database-reviewer",
+        "developer"
+      ],
+      "trigger_keywords": [
+        "alembic",
+        "database",
+        "migration",
+        "model",
+        "orm",
+        "query",
+        "schema",
+        "sqlalchemy"
+      ],
+      "body": "# Database Patterns\n\n## ORM\n- Use SQLAlchemy 2.0+ style with mapped_column\n- Models in src/models/{domain}.py\n- Migrations via Alembic\n\n## Query Patterns\n- Use async sessions for non-blocking IO\n- Eager loading for N+1 prevention\n- Parameterized queries always (no raw SQL interpolation)",
+      "version": 1,
+      "auto_invoke": true
+    },
+    {
+      "id": "python-fastapi:deployment:1",
+      "name": "deployment",
+      "category": "deployment",
+      "description": "Docker and deployment configuration",
+      "scope": [
+        "developer",
+        "doc-updater"
+      ],
+      "trigger_keywords": [
+        "compose",
+        "container",
+        "deploy",
+        "docker",
+        "dockerfile",
+        "production"
+      ],
+      "body": "# Deployment\n\n## Docker\n- Multi-stage Dockerfile for minimal image\n- Use .dockerignore to exclude dev files\n- Health check endpoint: /health\n\n## Environment\n- All config via environment variables\n- Use .env.example as template\n- Never commit .env files",
+      "version": 1,
+      "auto_invoke": false
+    },
+    {
+      "id": "python-fastapi:testing:1",
+      "name": "testing",
+      "category": "testing",
+      "description": "pytest testing patterns for aether",
+      "scope": [
+        "code-reviewer",
+        "developer",
+        "qa",
+        "tdd-guide"
+      ],
+      "trigger_keywords": [
+        "asyncio",
+        "coverage",
+        "fixture",
+        "mock",
+        "pytest",
+        "test"
+      ],
+      "body": "# Testing \u2014 aether\n\n## Frameworks\npytest, pytest-asyncio\n\n## Patterns\n- Shared fixtures in conftest.py\n- Use pytest-asyncio for async tests\n- Factory pattern for test data\n- Parametrize for edge cases\n\n## Coverage\n- Target: 80%+ line coverage\n- Run: `pytest --cov=src/ --cov-report=term-missing`",
       "version": 1,
       "auto_invoke": true
     }
@@ -145,7 +269,7 @@
         "code-reviewer",
         "developer"
       ],
-      "priority": 4
+      "priority": 9
     },
     {
       "skill_name": "security",
@@ -169,7 +293,7 @@
         "developer",
         "security-reviewer"
       ],
-      "priority": 2
+      "priority": 7
     },
     {
       "skill_name": "tdd",
@@ -186,9 +310,83 @@
         "qa",
         "tdd-guide"
       ],
+      "priority": 6
+    },
+    {
+      "skill_name": "api-patterns",
+      "trigger_keywords": [
+        "api",
+        "endpoint",
+        "handler",
+        "pydantic",
+        "request",
+        "response",
+        "route",
+        "schema"
+      ],
+      "trigger_roles": [
+        "architect",
+        "code-reviewer",
+        "developer",
+        "tdd-guide"
+      ],
+      "priority": 5
+    },
+    {
+      "skill_name": "architecture",
+      "trigger_keywords": [
+        "architecture",
+        "fastapi",
+        "layer",
+        "module",
+        "organize",
+        "structure"
+      ],
+      "trigger_roles": [
+        "architect",
+        "code-reviewer",
+        "developer"
+      ],
+      "priority": 4
+    },
+    {
+      "skill_name": "database",
+      "trigger_keywords": [
+        "alembic",
+        "database",
+        "migration",
+        "model",
+        "orm",
+        "query",
+        "schema",
+        "sqlalchemy"
+      ],
+      "trigger_roles": [
+        "architect",
+        "database-reviewer",
+        "developer"
+      ],
+      "priority": 3
+    },
+    {
+      "skill_name": "testing",
+      "trigger_keywords": [
+        "asyncio",
+        "coverage",
+        "fixture",
+        "mock",
+        "pytest",
+        "test"
+      ],
+      "trigger_roles": [
+        "code-reviewer",
+        "developer",
+        "qa",
+        "tdd-guide"
+      ],
       "priority": 1
     }
   ],
-  "generated_at": 1775743048.3804545,
-  "updated_at": 1775743048.3804545
+  "generated_at": 1775747072.6693187,
+  "updated_at": 1775747072.6693187
 }

@@ -1,5 +1,5 @@
 ---
-id: generic:git-workflow:1
+id: python-fastapi:git-workflow:1
 name: git-workflow
 category: conventions
 description: Git workflow and conventional commits

@@ -1,5 +1,5 @@
 ---
-id: generic:error-handling:1
+id: python-fastapi:error-handling:1
 name: error-handling
 category: conventions
 description: Error handling patterns and best practices

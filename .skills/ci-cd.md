@@ -1,5 +1,5 @@
 ---
-id: generic:ci-cd:1
+id: python-fastapi:ci-cd:1
 name: ci-cd
 category: ci-cd
 description: CI/CD pipeline configuration and best practices

@@ -1,5 +1,5 @@
 ---
-id: generic:security:1
+id: python-fastapi:security:1
 name: security
 category: security
 description: Security best practices and OWASP compliance
