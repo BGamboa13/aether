@@ -6,9 +6,9 @@ task_id: 1
 type: task
 ---
 
-# Project scaffold: pyproject.toml, directory structure, config, .env.example
+# Database layer: SQLAlchemy base, session factory, Alembic config, User + RefreshToken models, initial migration
 
-**Description**: Create pyproject.toml with dependencies: fastapi, uvicorn[standard], sqlalchemy, alembic, pydantic-settings, python-jose[cryptography], passlib[bcrypt], psycopg2-binary, pytest, pytest-cov, httpx, pytest-asyncio. Create directory tree: src/app/{models,schemas,routers,services,dependencies,utils}/__init__.py, tests/, alembic/versions/. Create src/app/config.py using pydantic-settings BaseSettings with fields: DATABASE_URL, SECRET_KEY, ALGORITHM="HS256", ACCESS_TOKEN_EXPIRE_MINUTES=30, REFRESH_TOKEN_EXPIRE_DAYS=7. Create .env.example. Add [tool.pytest.ini_options] with testpaths=["tests"] and --cov=src/app --cov-report=term-missing --cov-fail-under=80 in pyproject.toml.
+**Description**: CREATE `src/app/database.py` with SQLAlchemy `engine`, `SessionLocal`, and declarative `Base`. CREATE `alembic.ini` (sqlalchemy.url reads from env). CREATE `alembic/env.py` importing `Base` from `src/app/database.py` and all models so autogenerate picks them up. CREATE `src/app/models/user.py` — `User` table (id UUID PK, email unique not-null, hashed_password not-null, is_active bool default True, created_at/updated_at timestamps). CREATE `src/app/models/refresh_token.py` — `RefreshToken` table (id UUID PK, token str unique not-null, user_id FK→users.id cascade delete, expires_at datetime not-null, revoked bool default False). UPDATE `src/app/models/__init__.py` to export both models. Generate `alembic/versions/001_initial_schema.py` with upgrade/downgrade. No orphan code: Base and SessionLocal will be consumed by Task 4 (dependencies).
 
 ## Result
 
