@@ -1,3 +1,9 @@
+def pytest_configure(config):
+    import os
+    os.environ.setdefault("DATABASE_URL", "sqlite:///./test.db")
+    os.environ.setdefault("SECRET_KEY", "test-secret-key-for-testing-only")
+
+
 import pytest
 from unittest.mock import patch
 from sqlalchemy import create_engine
