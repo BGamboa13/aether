@@ -6,9 +6,9 @@ task_id: 2
 type: task
 ---
 
-# Database layer: SQLAlchemy engine, session, User + RefreshToken models, Alembic init + migration
+# Pydantic schemas + JWT/password utilities
 
-**Description**: Create src/app/database.py with SQLAlchemy engine from settings.DATABASE_URL, SessionLocal, Base, and get_db() dependency yielding a session. Create src/app/models/user.py: User model (id UUID PK, email unique not-null, hashed_password not-null, is_active bool default True, is_superuser bool default False, created_at, updated_at). Create src/app/models/refresh_token.py: RefreshToken model (id UUID PK, token string unique index, user_id FK→users.id, expires_at datetime, revoked bool default False, created_at). Run `alembic init alembic`, configure alembic/env.py to import Base from src.app.database and models from src.app.models, set target_metadata=Base.metadata. Generate initial migration with `alembic revision --autogenerate -m "initial"`.
+**Description**: CREATE `src/app/schemas/user.py` — `UserCreate` (email, password), `UserUpdate` (email?, is_active?), `UserRead` (id, email, is_active, created_at; `model_config = ConfigDict(from_attributes=True)`). CREATE `src/app/schemas/token.py` — `Token` (access_token, refresh_token, token_type), `TokenPayload` (sub: str, exp: int). CREATE `src/app/utils/password.py` — `hash_password(plain: str) -> str` using `passlib CryptContext(bcrypt)`, `verify_password(plain, hashed) -> bool`. CREATE `src/app/utils/jwt.py` — `create_access_token(subject: str, settings: Settings) -> str`, `create_refresh_token(subject: str, settings: Settings) -> str` (both using `python-jose`), `decode_token(token: ***REDACTED*** settings: Settings) -> TokenPayload`. All utils consumed by AuthService in Task 3.
 
 ## Result
 
